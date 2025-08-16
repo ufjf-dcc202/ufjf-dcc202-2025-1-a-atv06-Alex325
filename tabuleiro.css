@@ -1,0 +1,51 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+#jogo {
+    height: 100%;
+}
+
+.tabuleiro {
+    --cell-side:120px;
+
+    box-sizing: content-box;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    background-color: lightblue;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    width: calc(7 * var(--cell-side));
+    min-height: calc(7 * var(--cell-side));
+    padding: 10px;
+
+}
+
+.pecinha {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: solid black 2px;
+
+}
+
+.pecinha[data-tipo='p'] {
+    background: radial-gradient(rgb(0, 34, 78), black);
+}
+
+.pecinha[data-tipo='v'] {
+    background: radial-gradient(lightblue, rgb(47, 55, 61));
+    border: solid lightblue 2px;
+}
+
+.pecinha[data-tipo=''] {
+    border: none;
+}
